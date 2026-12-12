@@ -2,7 +2,7 @@
 # BV-253 §A.7: no file of the plugin may reach the network. It fails when a
 # file holds curl, wget, Invoke-WebRequest, http:// or https://, except the
 # links to rosmarops.com and github.com/qtorb in README.md,
-# .claude-plugin/plugin.json and skills/rosmarops/SKILL.md.
+# .claude-plugin/plugin.json and the two skills' SKILL.md.
 # Not scanned: .git, LICENSE (the AGPL-3.0 text, kept identical to
 # qtorb/rosmarops) and the checks themselves (tests/, .github/), which hold
 # these words as patterns.
@@ -12,7 +12,7 @@ status=0
 files=$(find . -type f -not -path './.git/*' -not -path './tests/*' -not -path './.github/*' -not -name LICENSE | sort)
 for f in $files; do
   case "$f" in
-    ./README.md|./.claude-plugin/plugin.json|./skills/rosmarops/SKILL.md) allowed=1 ;;
+    ./README.md|./.claude-plugin/plugin.json|./skills/rosmarops/SKILL.md|./skills/audit-my-agents/SKILL.md) allowed=1 ;;
     *) allowed=0 ;;
   esac
   if grep -nE 'curl|wget|Invoke-WebRequest' "$f"; then
